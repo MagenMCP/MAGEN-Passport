@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "name": "passport",
+    "description": "Local evidence handoff",
+    "front_agent": "core"
+  },
+  "tools": [
+    {
+      "name": "core",
+      "function": {
+        "description": "Review a disclosure",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "E-17",
+                "E-18",
+                "E-19",
+                "E-20",
+                "E-21"
+              ]
+            },
+            "peer": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "public"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "peer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Run the local review stages in order",
+      "tools": [
+        "scout",
+        "verify",
+        "shield",
+        "vault"
+      ]
+    },
+    {
+      "name": "scout",
+      "function": {
+        "description": "Locate a sample",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "E-17",
+                "E-18",
+                "E-19",
+                "E-20",
+                "E-21"
+              ]
+            },
+            "peer": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "public"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "peer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Use the selected case only",
+      "tools": []
+    },
+    {
+      "name": "verify",
+      "function": {
+        "description": "Compare independent records",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "E-17",
+                "E-18",
+                "E-19",
+                "E-20",
+                "E-21"
+              ]
+            },
+            "peer": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "public"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "peer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Require two separate sources",
+      "tools": []
+    },
+    {
+      "name": "shield",
+      "function": {
+        "description": "Limit the release",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "E-17",
+                "E-18",
+                "E-19",
+                "E-20",
+                "E-21"
+              ]
+            },
+            "peer": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "public"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "peer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Return allowed fields only",
+      "tools": []
+    },
+    {
+      "name": "vault",
+      "function": {
+        "description": "Preview permitted fields",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "E-17",
+                "E-18",
+                "E-19",
+                "E-20",
+                "E-21"
+              ]
+            },
+            "peer": {
+              "type": "string",
+              "enum": [
+                "internal",
+                "public"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "peer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Report the projection without sending",
+      "tools": []
+    }
+  ]
+}

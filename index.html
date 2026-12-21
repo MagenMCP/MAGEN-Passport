@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><title>MAGEN Passport • Review desk</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><i>M</i> MAGEN <span>Passport</span></div>
+<div class="tools"><button id="help">How it works</button><button id="log">Receipts <b id="count">0</b></button></div></div></header>
+<main class="wrap">
+<div class="bar intro"><div><div class="kicker">REVIEW DESK</div><h1>Evidence handoff</h1></div><span class="tag">Local sandbox · Fictional data</span></div>
+<div class="layout">
+<aside><div class="kicker">CASE FILES</div><nav aria-label="Case files"></nav><button id="compare">Compare policies ↗</button></aside>
+<div class="work">
+<article><div class="bar"><code id="version"></code><b id="state"></b></div>
+<h2 id="claim">Loading evidence…</h2>
+<div class="rail" id="records"></div>
+<div id="change" hidden><label>Second source<select id="mode"><option value="original">None supplied</option><option value="copy">Copy of first report</option><option value="new">Independent capture</option></select></label></div>
+<p id="why"></p></article>
+<details open class="assistant"><summary>Ask MAGEN <small id="modelStatus">Local tools</small></summary>
+<form id="ask"><input id="question" maxlength="240" autocomplete="off" aria-label="Ask about a case" placeholder="Why is E-20 held?" required><button>Ask</button></form>
+<div id="answer" role="status">Try “Which findings can I share?” or “Explain E-19”.</div>
+<button id="settings">Model settings</button></details>
+</div>
+<section class="pass">
+<div class="bar"><div class="kicker">DISCLOSURE PASS</div><code id="serial"></code></div>
+<div class="pattern"></div>
+<label>Send summary to<select id="peer"><option value="internal">Internal reviewer</option><option value="public">Public board</option></select></label>
+<div id="scope"></div>
+<div class="tear"></div>
+<div class="bar"><b id="verdict"></b><code id="timer"></code></div>
+<p id="status" role="status"></p>
+<div class="actions"><button id="deny">Deny</button><button id="release">Release once ↗</button><button id="again" hidden>New request</button></div>
+<label class="check"><input type="checkbox" id="timeout"> Simulate lost acknowledgment</label>
+</section></div>
+<footer>All releases stay in this browser. Receipts clear on reload. <button id="graph">View agent network</button></footer>
+</main>
+<dialog id="modal"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

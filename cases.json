@@ -1,0 +1,118 @@
+[
+  {
+    "id": "E-17",
+    "name": "Export",
+    "version": 3,
+    "records": [
+      {
+        "source": "Export inspector",
+        "artifact": "R-17-0",
+        "object": "E-17",
+        "version": 3,
+        "minute": 10,
+        "field": "visibility",
+        "value": "staff"
+      },
+      {
+        "source": "Review archive",
+        "artifact": "R-17-1",
+        "object": "E-17",
+        "version": 3,
+        "minute": 14,
+        "field": "visibility",
+        "value": "staff"
+      }
+    ]
+  },
+  {
+    "id": "E-18",
+    "name": "Attachment",
+    "version": 3,
+    "records": [
+      {
+        "source": "Export inspector",
+        "artifact": "R-18-0",
+        "object": "E-18",
+        "version": 3,
+        "minute": 10,
+        "field": "visibility",
+        "value": "staff"
+      }
+    ]
+  },
+  {
+    "id": "E-19",
+    "name": "Public summary",
+    "version": 3,
+    "records": [
+      {
+        "source": "Export inspector",
+        "artifact": "R-19-0",
+        "object": "E-19",
+        "version": 3,
+        "minute": 10,
+        "field": "visibility",
+        "value": "staff"
+      },
+      {
+        "source": "Review archive",
+        "artifact": "R-19-1",
+        "object": "E-19",
+        "version": 3,
+        "minute": 14,
+        "field": "visibility",
+        "value": "public"
+      }
+    ]
+  },
+  {
+    "id": "E-20",
+    "name": "Archive",
+    "version": 3,
+    "records": [
+      {
+        "source": "Export inspector",
+        "artifact": "R-20-0",
+        "object": "E-20",
+        "version": 3,
+        "minute": 10,
+        "field": "visibility",
+        "value": "staff"
+      },
+      {
+        "source": "Review archive",
+        "artifact": "R-20-0",
+        "object": "E-20",
+        "version": 3,
+        "minute": 14,
+        "field": "visibility",
+        "value": "staff"
+      }
+    ]
+  },
+  {
+    "id": "E-21",
+    "name": "Preview",
+    "version": 3,
+    "records": [
+      {
+        "source": "Export inspector",
+        "artifact": "R-21-0",
+        "object": "E-21",
+        "version": 3,
+        "minute": 10,
+        "field": "visibility",
+        "value": "staff"
+      },
+      {
+        "source": "Review archive",
+        "artifact": "R-21-1",
+        "object": "E-21",
+        "version": 2,
+        "minute": 14,
+        "field": "visibility",
+        "value": "staff"
+      }
+    ]
+  }
+]

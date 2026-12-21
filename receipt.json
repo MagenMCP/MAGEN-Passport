@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "name": "receipt",
+    "front_agent": "reviewer",
+    "description": "Confirm receipt of a local projection"
+  },
+  "tools": [
+    {
+      "name": "reviewer",
+      "function": {
+        "description": "Review projected summary",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reference",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Delegate validation before returning a receipt",
+      "tools": [
+        "check_fields"
+      ]
+    },
+    {
+      "name": "check_fields",
+      "function": {
+        "description": "Validate two fields",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reference": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reference",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Check the reference and summary against the local catalog",
+      "tools": []
+    }
+  ]
+}

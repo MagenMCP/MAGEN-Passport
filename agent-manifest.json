@@ -1,0 +1,23 @@
+{
+  "llm_router": {
+    "type": "openai",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "enabled": false
+  },
+  "peer_policy": {
+    "default": "deny",
+    "allow_same_origin": true
+  },
+  "networks": [
+    {
+      "name": "passport",
+      "front_man": "core",
+      "hocon": "passport.network.json"
+    },
+    {
+      "name": "receipt",
+      "front_man": "reviewer",
+      "hocon": "receipt.json"
+    }
+  ]
+}
