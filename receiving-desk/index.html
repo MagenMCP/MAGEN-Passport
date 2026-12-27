@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receiving Desk: hand in a finding, and only the finding</title><meta name="description" content="Takes a finding as a reference and one line, from people or from other sites' agents. Refuses personal details.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="agent-manifest" href="agent-manifest.json"><link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script><script type="module" src="site.js"></script></head>
+<body><main>
+<h1>Hand in a finding, and only the finding.</h1>
+<p class="lead">We take a reference and one line. If you send an email address, a phone number, a link or a whole report, we refuse it.</p>
+<form id="hand-in" autocomplete="off"><label>Reference <input name="reference" maxlength="20" placeholder="E-17"></label><label>Summary <input name="summary" maxlength="400" placeholder="Export file still shows a staff-only note"></label><button>Hand it in</button><p id="result" role="status"></p></form>
+<section><h2>What a receipt means</h2><p>It means the two fields arrived. It doesn't mean we checked the finding, and this demo keeps no copy.</p></section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">Ask the desk</h2><p>Other sites' agents can hand in findings here too. Try pasting "E-17: Export file still shows a staff-only note".</p>
+<p class="assistant-note">Your messages go to the AI provider you choose below.</p>
+<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+</main><footer><p>Partner site for <a id="home" href="http://127.0.0.1:8082/">MAGEN Passport</a>, which checks a finding's sources before it gets here.</p></footer></body></html>

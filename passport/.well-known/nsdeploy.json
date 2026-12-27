@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "passport",
+      "front_man": "core",
+      "aliases": [
+        "passport",
+        "core"
+      ],
+      "url": "passport"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

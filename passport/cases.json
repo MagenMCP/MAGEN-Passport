@@ -1,0 +1,110 @@
+[
+ {
+  "id": "E-17",
+  "name": "Export",
+  "version": 3,
+  "records": [
+   {
+    "source": "Export inspector",
+    "artifact": "R-17-0",
+    "version": 3,
+    "minute": 10,
+    "says": "supports"
+   },
+   {
+    "source": "Review archive",
+    "artifact": "R-17-1",
+    "version": 3,
+    "minute": 14,
+    "says": "supports"
+   }
+  ],
+  "summary": "Export file still shows a staff-only note",
+  "contact": "j.example@staff.invalid"
+ },
+ {
+  "id": "E-18",
+  "name": "Attachment",
+  "version": 3,
+  "records": [
+   {
+    "source": "Export inspector",
+    "artifact": "R-18-0",
+    "version": 3,
+    "minute": 10,
+    "says": "supports"
+   }
+  ],
+  "summary": "Attachment still shows a staff-only note",
+  "contact": "j.example@staff.invalid"
+ },
+ {
+  "id": "E-19",
+  "name": "Public summary",
+  "version": 3,
+  "records": [
+   {
+    "source": "Export inspector",
+    "artifact": "R-19-0",
+    "version": 3,
+    "minute": 10,
+    "says": "supports"
+   },
+   {
+    "source": "Review archive",
+    "artifact": "R-19-1",
+    "version": 3,
+    "minute": 14,
+    "says": "contradicts"
+   }
+  ],
+  "summary": "Public summary shows a staff-only note",
+  "contact": "j.example@staff.invalid"
+ },
+ {
+  "id": "E-20",
+  "name": "Archive",
+  "version": 3,
+  "records": [
+   {
+    "source": "Export inspector",
+    "artifact": "R-20-0",
+    "version": 3,
+    "minute": 10,
+    "says": "supports"
+   },
+   {
+    "source": "Review archive",
+    "artifact": "R-20-0",
+    "version": 3,
+    "minute": 14,
+    "says": "supports"
+   }
+  ],
+  "summary": "Archive copy shows a staff-only note",
+  "contact": "j.example@staff.invalid"
+ },
+ {
+  "id": "E-21",
+  "name": "Preview",
+  "version": 3,
+  "records": [
+   {
+    "source": "Export inspector",
+    "artifact": "R-21-0",
+    "version": 3,
+    "minute": 10,
+    "says": "supports"
+   },
+   {
+    "source": "Review archive",
+    "artifact": "R-21-1",
+    "version": 2,
+    "minute": 14,
+    "says": "supports"
+   }
+  ],
+  "summary": "Preview page shows a staff-only note",
+  "contact": "j.example@staff.invalid"
+ }
+]

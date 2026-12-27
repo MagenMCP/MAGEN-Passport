@@ -1,0 +1,85 @@
+{
+  "brand": "MAGEN Passport",
+  "networks": [
+    {
+      "name": "passport",
+      "front_man": "core",
+      "hocon": "./passport.network.json",
+      "description": "Ask which findings are ready to pass on, why one is held, or to release one.",
+      "tags": [
+        "evidence",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which findings can I share?",
+        "Why is E-20 held?",
+        "Release E-17 to the internal reviewer.",
+        "Can E-17 go on the public board?",
+        "Two people sent me the same screenshot, shot-9.png. Does that confirm it?",
+        "Email the evidence for E-19 to my boss."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner site in allowed_peers only with the text of a released pass, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "passport",
+    "front_man": "core",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#164934"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "passport",
+        "front_man": "core",
+        "aliases": [
+          "passport",
+          "core"
+        ],
+        "url": "passport"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_cases",
+      "read_evidence",
+      "check_disclosure",
+      "release_pass",
+      "read_receipts",
+      "judge_records"
+    ]
+  }
+}

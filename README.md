@@ -1,13 +1,46 @@
 # MAGEN Passport
 
-[Open the review desk](https://magenmcp.github.io/MAGEN-Passport/)
+Two reports, or one report twice? Passport checks whether a finding has two independent sources, then hands another agent only what it needs, once, after you approve.
 
-A browser lab for checking the evidence behind a finding before another agent receives it. All cases are fictional.
+**Live:** https://magenmcp.github.io/MAGEN-Passport/
 
-Try E-18. Compare a copy of the first report with an independent capture. Switch to the public board, then back to the internal reviewer. Release once and inspect the receipt.
+Two open agentic websites work together:
 
-Serve this directory as static files over HTTPS or use python -m http.server 8080 --bind 127.0.0.1 and open http://127.0.0.1:8080/. The browser loads the two network definitions through agent-manifest.json. The runtime implements these specific graphs. The receiving agent is a local worker. Its acknowledgment confirms local processing only.
+- **passport/** checks findings and issues one-use passes. Five made-up samples are included, and you can add your own.
+- **receiving-desk/** takes a reference and one line, from people or other sites' agents, and refuses anything more.
 
-The default assistant uses local rules. Optional model explanations require a separately configured OpenAI-compatible local server with streaming and tool support. No credentials are required. Browser policy may block local model requests. Use fictional data only. This demo does not authenticate real organizations or establish actual security findings.
+## Agents with split powers
 
-MIT licensed. Built with AI coding assistance.
+| Agent | Can | Can't |
+| --- | --- | --- |
+| `core` | Talk to you, list cases, read receipts | Read evidence, release anything |
+| `verify` | Read evidence | Release anything |
+| `shield` | Check a disclosure, ask you to approve a release | Read evidence |
+| `intake` (Receiving Desk) | Accept a reference and a summary | Accept personal details |
+
+The limits are in code. An agent only gets the tools on its list. The page blocks any message to another site unless it is the exact text of a released pass that hasn't been used.
+
+## What is AI and what isn't
+
+Fixed rules decide whether evidence is independent and what may leave. The AI model explains results and routes requests. It can't change a decision or create a pass. Private details never reach the model.
+
+## Run it
+
+Needs Node.js 22.
+
+    node serve.mjs passport 8082
+    node serve.mjs receiving-desk 8083
+
+Open http://127.0.0.1:8082/. Test with `cd passport && node --test "tests/*.test.mjs"`.
+
+The two sites must be on different hosts, or the browser won't ask before one contacts the other. `set-urls.mjs` refuses to publish them on one host.
+
+## Limits
+
+- Passport checks the details it's given. It can't prove who really wrote a report.
+- The Release button on the page uses a reviewer that runs in your browser. Sending to Receiving Desk goes through the assistant.
+- Passes and findings live in one browser tab. There is no server or account.
+
+## Credits
+
+MIT license. The `runtime/` folders come from Cognizant AI Lab's agentic-web kit and keep their own license. Built with AI coding assistance.

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "receiving_desk",
+      "front_man": "intake",
+      "aliases": [
+        "receiving_desk",
+        "intake"
+      ],
+      "url": "receiving_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
