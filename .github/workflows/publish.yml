@@ -1,0 +1,49 @@
+name: Publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      MAIN_SITE: https://magenmcp.github.io/MAGEN-Passport/
+      DESK_SITE: https://magen-peers.github.io/receiving-desk/
+      KIT_COMMIT: 3655714f0182f834c561b78ba012a9c604b569c1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Replace the code with an uploaded project zip
+        run: |
+          if [ -f magen-passport-project.zip ]; then
+            mv magen-passport-project.zip "$RUNNER_TEMP/p.zip"
+            git ls-files | grep -v '^.github/' | xargs git rm -q --ignore-unmatch --
+            unzip -qo "$RUNNER_TEMP/p.zip"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -qm "Rebuild Passport with split agents and a receiving site" && git push -q
+          fi
+      - name: Test
+        run: cd passport && node --test "tests/*.test.mjs"
+      - name: Fill in public addresses
+        run: |
+          git clone -q https://github.com/cognizant-ai-labs/agentic-web.git "$RUNNER_TEMP/kit"
+          git -C "$RUNNER_TEMP/kit" checkout -q "$KIT_COMMIT"
+          node set-urls.mjs "$MAIN_SITE" "$DESK_SITE" "$RUNNER_TEMP/kit"
+          mkdir _site && cp -R passport/. _site/ && rm -rf _site/tests
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
