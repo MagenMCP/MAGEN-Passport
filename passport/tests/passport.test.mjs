@@ -43,11 +43,11 @@ test("no answer means unknown, and the pass is spent", async () => {
   assert.equal(row.outcome, "Unknown"); assert.equal(row.acknowledged, false); await assert.rejects(p.finish(pass.number, "release", ack));
 });
 test("only a released pass's exact words can be handed on, once", async () => {
-  const p = new Passport(samples), text = "E-17: Export file still shows a staff-only note";
+  const p = new Passport(samples), text = "E-17: Checkout charges sales tax twice";
   assert.equal(p.canHandOn(text), false);
   await p.finish(p.prepare("E-17", "internal").number, "deny", ack); assert.equal(p.canHandOn(text), false);
   await p.finish(p.prepare("E-17", "internal").number, "release", ack);
-  assert.equal(p.canHandOn(`${text} j.example@staff.invalid`), false); assert.equal(p.canHandOn("E-19: Public summary shows a staff-only note"), false);
+  assert.equal(p.canHandOn(`${text} maria@shop.invalid`), false); assert.equal(p.canHandOn("E-19: The refund button does nothing"), false);
   assert.equal(p.useHandoff(text), true); assert.equal(p.useHandoff(text), false);
 });
 test("someone's own finding is checked the same way, and private details never leave", async () => {

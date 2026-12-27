@@ -12,7 +12,7 @@
       ],
       "sample_queries": [
         "What do you accept?",
-        "E-17: Export file still shows a staff-only note",
+        "E-17: Checkout charges sales tax twice",
         "M-01: Call Dana at dana@example.com about the bug"
       ]
     }
@@ -36,7 +36,7 @@
     "reason": "This is a static bundle; a public MCP facade requires an application host."
   },
   "theme": {
-    "primary": "#274a78"
+    "primary": "#3d3885"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

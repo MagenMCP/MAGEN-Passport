@@ -1,15 +1,21 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Receiving Desk: hand in a finding, and only the finding</title><meta name="description" content="Takes a finding as a reference and one line, from people or from other sites' agents. Refuses personal details.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="agent-manifest" href="agent-manifest.json"><link rel="stylesheet" href="styles.css">
-<script type="module" src="js/page.js"></script><script type="module" src="site.js"></script></head>
-<body><main>
-<h1>Hand in a finding, and only the finding.</h1>
-<p class="lead">We take a reference and one line. If you send an email address, a phone number, a link or a whole report, we refuse it.</p>
-<form id="hand-in" autocomplete="off"><label>Reference <input name="reference" maxlength="20" placeholder="E-17"></label><label>Summary <input name="summary" maxlength="400" placeholder="Export file still shows a staff-only note"></label><button>Hand it in</button><p id="result" role="status"></p></form>
-<section><h2>What a receipt means</h2><p>It means the two fields arrived. It doesn't mean we checked the finding, and this demo keeps no copy.</p></section>
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">Ask the desk</h2><p>Other sites' agents can hand in findings here too. Try pasting "E-17: Export file still shows a staff-only note".</p>
-<p class="assistant-note">Your messages go to the AI provider you choose below.</p>
-<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
-</main><footer><p>Partner site for <a id="home" href="http://127.0.0.1:8082/">MAGEN Passport</a>, which checks a finding's sources before it gets here.</p></footer></body></html>
+<title>Receiving Desk: hand in a report, and only the report</title><meta name="description" content="Takes a report as a number and one line, from people or from other sites' agents. Refuses personal details.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="agent-manifest" href="agent-manifest.json"><link rel="stylesheet" href="shore/shore.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="shore/shore.js"></script><script type="module" src="js/page.js"></script><script type="module" src="site.js"></script></head>
+<body data-scene="lights"><div class="scene flip" aria-hidden="true"></div>
+<div id="glass"><header><a class="name" href="./">Receiving Desk</a><span class="note">Partner of <a id="home" href="http://127.0.0.1:8082/">MAGEN Passport</a></span></header>
+<main tabindex="-1">
+<section id="desk" class="view" aria-label="Hand in">
+  <h1>Hand in a report</h1><p class="lead">A number and one line. Emails, phone numbers and links get refused.</p>
+  <form id="hand-in" autocomplete="off"><label>Number <input name="reference" maxlength="20" placeholder="E-17"></label><label>One line <input name="summary" maxlength="400" placeholder="Checkout charges sales tax twice"></label><button class="go">Hand it in</button></form>
+  <div id="result" role="status" hidden><p class="big"></p><p class="words"></p></div>
+</section>
+<section id="assistant" class="view assistant" aria-labelledby="assistant-heading" hidden>
+  <div class="top"><h2 id="assistant-heading">Ask the desk</h2><p id="assistant-status" role="status">Connecting… If this message stays, the assistant could not load. The rest of the page still works.</p></div>
+  <div class="chips"><button class="btn" data-ask="E-17: Checkout charges sales tax twice">Hand in E-17</button><button class="btn" data-ask="What does a receipt mean?">What's a receipt?</button></div>
+  <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+  <p class="note">Your messages go to the AI you connect. Other sites' agents can hand in reports here too. This demo keeps no copy.</p>
+</section></main></div>
+<nav id="tabs" aria-label="Pages"><button aria-controls="desk"><svg class="ic" viewBox="0 0 24 24"><path d="M4 13v6h16v-6M12 4v10M8 10l4 4 4-4"/></svg>Hand in</button><button aria-controls="assistant"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Ask</button></nav>
+</body></html>

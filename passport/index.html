@@ -2,54 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAGEN Passport: check a finding before you pass it on</title>
-<meta name="description" content="See whether two reports are really two sources, then hand on only what the next agent needs. You approve every release.">
+<title>MAGEN Passport: check a report before you pass it on</title>
+<meta name="description" content="Two reports can be the same one, forwarded. See where each really came from, then send only what's needed, once.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="agent-manifest" href="agent-manifest.json">
-<link rel="stylesheet" href="styles.css">
-<script type="module" src="js/app.js"></script><script type="module" src="site.js"></script>
+<link rel="stylesheet" href="shore/shore.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="shore/shore.js"></script><script type="module" src="js/app.js"></script><script type="module" src="site.js"></script>
 </head>
-<body>
-<header><div class="wrap bar"><div class="brand"><i>M</i> MAGEN <span>Passport</span></div>
-<div class="tools"><button id="help">How it works</button><button id="log">Receipts <b id="count">0</b></button></div></div></header>
-<main class="wrap">
-<div class="intro"><h1>Two reports, or one report twice?</h1><p>Check a finding before you hand it to someone else's agent. Then send only what they need, once.</p></div>
-<div class="layout">
-<aside><nav aria-label="Cases"></nav><button id="add">Add your own finding</button><button id="compare">Compare policies</button></aside>
-<article><div class="bar"><code id="version"></code><b id="state"></b></div>
-<h2 id="claim">Loading the cases…</h2>
-<div class="rail" id="records"></div>
-<div id="change" hidden><label>Second record<select id="mode"><option value="original">None supplied</option><option value="copy">Copy of the first report</option><option value="new">Independent capture</option></select></label></div>
-<p id="why"></p></article>
-<section class="pass" aria-labelledby="pass-title">
-<div class="bar"><b id="pass-title">Disclosure pass</b><code id="serial"></code></div>
-<div class="pattern"></div>
-<label>Send to<select id="peer"><option value="internal">Internal reviewer</option><option value="public">Public board</option></select></label>
-<div id="scope"></div><div class="tear"></div>
-<div class="bar"><b id="verdict"></b><code id="timer"></code></div>
-<p id="status" role="status"></p>
-<div class="actions"><button id="deny">Deny</button><button id="release">Release once</button><button id="again" hidden>New pass</button></div>
-<label class="check"><input type="checkbox" id="timeout"> Pretend the reviewer never answers</label>
-</section></div>
+<body data-scene="lights">
+<div class="scene" aria-hidden="true"></div>
+<div id="glass">
+<header><a class="name" href="./">MAGEN Passport</a><button id="help" class="btn">How it works</button></header>
+<main tabindex="-1">
 
-<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-  <h2 id="assistant-heading">Ask MAGEN</h2>
-  <p>Three agents with split powers. Verify reads the evidence and can't release anything. Shield prepares a release and never sees the evidence. Core talks to you. Nothing leaves until you say yes.</p>
-  <p class="assistant-note">Your messages, the findings and the record details go to the AI provider you choose below. Private details never do.</p>
-  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-  <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+<section id="check" class="view" aria-label="Check">
+  <div class="split">
+    <div class="list"><h1>Is it really two reports?</h1><p class="lead">Sometimes it's one report that got forwarded. Check before you pass it on.</p>
+      <div id="cases" role="group" aria-label="Reports to check"></div>
+      <button id="add" class="btn">+ Check your own</button></div>
+    <article id="case" aria-live="polite">
+      <button id="back" class="btn">‹ All reports</button>
+      <p id="claim"></p>
+      <h2 id="state">Loading…</h2>
+      <div id="records"></div>
+      <p id="why"></p>
+      <div id="change" hidden><span>Try a second report:</span><div class="seg" role="group" aria-label="Second report"><button data-mode="original">None</button><button data-mode="copy">Sam forwards</button><button data-mode="new">Dana checks</button></div></div>
+      <button id="to-send" class="go" data-open="send">Send it on</button>
+    </article>
+  </div>
 </section>
-<footer><p>The five E cases are made up. Anything you add stays in this tab until you close it. Private details are dropped sooner, on any reload. Passport checks the details you give it. It can't prove who really wrote a report.</p><p>Partner site: <a id="partner" href="http://localhost:8083/">Receiving Desk</a></p></footer>
+
+<section id="send" class="view" aria-label="Send" hidden>
+  <div class="bar"><h2 id="pass-title">Send only what's needed</h2><span id="timer" class="note"></span></div>
+  <div class="seg" role="group" aria-label="Send to" id="peer"><button data-peer="internal">Internal reviewer</button><button data-peer="public">Public board</button></div>
+  <div class="gate"><div class="goes"><h3 id="goes-title">Goes out</h3><div id="goes"></div></div><div class="stays"><h3>Stays here</h3><div id="stays"></div></div></div>
+  <div><p id="verdict"></p><p id="status" role="status"></p></div>
+  <div class="row"><button id="release" class="go">Send once</button><button id="deny" class="btn">Don't send</button><button id="again" class="btn" hidden>Start over</button></div>
+  <label class="test"><input type="checkbox" id="timeout"> Test it: pretend the reviewer never answers</label>
+</section>
+
+<section id="receipts" class="view" aria-label="Receipts" hidden>
+  <div class="bar"><h2>Receipts</h2><button id="save" class="btn" hidden>Save as a file</button></div>
+  <div id="rows"></div>
+</section>
+
+<section id="assistant" class="view assistant" aria-labelledby="assistant-heading" hidden>
+  <div class="top"><h2 id="assistant-heading">Ask MAGEN</h2><p id="assistant-status" role="status">Connecting… If this message stays, the assistant could not load. The rest of the page still works.</p></div>
+  <div class="chips"><button class="btn" data-ask="Which reports are ready to send?">What's ready to send?</button><button class="btn" data-ask="Why is E-20 held?">Why is E-20 held?</button><button class="btn" data-ask="Release E-17 to the internal reviewer.">Send E-17</button><button class="btn" data-ask="Hand E-17 to the Receiving Desk.">Hand it to the desk</button></div>
+  <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+  <p class="note">Three agents: one checks, one sends, one talks to you. The checker can't send. The sender can't see the reports. Your messages and the reports go to the AI you connect. Private details never do.</p>
+  <p class="note">The five sample reports are made up. Yours stay in this tab until you close it. Partner site: <a id="partner" href="http://localhost:8083/">Receiving Desk</a>.</p>
+</section>
 </main>
-<dialog id="modal"><div class="bar"><h2 id="heading"></h2><button id="close" aria-label="Close">×</button></div><div id="body"></div></dialog>
-<dialog id="own"><form id="own-form" method="dialog" novalidate>
-<div class="bar"><h2>Add your own finding</h2><button type="button" id="own-close" aria-label="Close">×</button></div>
-<label>What was found? <input name="summary" maxlength="160" placeholder="The signup form accepts expired codes"></label>
-<label>Current version <input name="version" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric"></label>
-<div class="pair">
-<fieldset><legend>First record</legend><label>Made by <input name="source0" maxlength="60" placeholder="Night scan"></label><label>Original it came from <input name="artifact0" maxlength="120" placeholder="scan-0412.json"></label><label>Version it checked <input name="version0" type="number" min="1" max="9999" value="1"></label><label>This record <select name="says0"><option value="supports">supports the finding</option><option value="contradicts">contradicts the finding</option></select></label></fieldset>
-<fieldset><legend>Second record, if you have one</legend><label>Made by <input name="source1" maxlength="60" placeholder="Dana, by hand"></label><label>Original it came from <input name="artifact1" maxlength="120" placeholder="screen recording 7"></label><label>Version it checked <input name="version1" type="number" min="1" max="9999" value="1"></label><label>This record <select name="says1"><option value="supports">supports the finding</option><option value="contradicts">contradicts the finding</option></select></label></fieldset>
 </div>
-<label>Private details, never sent <textarea name="contact" maxlength="500" rows="2" placeholder="Names, emails, log lines"></textarea></label>
-<p id="own-error" role="alert"></p><div class="actions"><button type="submit" id="own-save">Check this finding</button></div>
+<nav id="tabs" aria-label="Steps">
+  <button aria-controls="check"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4v5M17 4v5M7 9c0 5 5 3 5 9M17 9c0 5-5 3-5 9M12 18v2"/></svg>Check</button>
+  <button aria-controls="send"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>Send</button>
+  <button aria-controls="receipts"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Receipts<i id="count" hidden></i></button>
+  <button aria-controls="assistant"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg>Ask</button>
+</nav>
+
+<dialog id="how" aria-labelledby="how-title"><div class="bar"><h2 id="how-title" tabindex="-1" autofocus>How it works</h2><button class="x" data-close aria-label="Close">×</button></div>
+<ol class="steps"><li><b>Look at the lines.</b> Two reports that lead to the same place are one report.</li><li><b>Try "Old passwords".</b> Have Sam forward it: still one. Have Dana check: now it's two.</li><li><b>Send it once.</b> Only the number and one line go out. Names and emails stay.</li></ol>
+<p class="note" id="compare"></p><p class="note">Passport goes by the details it's given. It can't prove who really wrote a report. The checking is plain code, not AI.</p></dialog>
+
+<dialog id="own" aria-labelledby="own-title"><form id="own-form" method="dialog" novalidate>
+<div class="bar"><h2 id="own-title">Check your own</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+<label>What's the problem? <input name="summary" autofocus maxlength="160" placeholder="The signup form accepts expired codes"></label>
+<div class="pair">
+<fieldset><h3>First report</h3><label>Who said it? <input name="source0" maxlength="60" placeholder="Night bot"></label><label>What did they see it in? <input name="artifact0" maxlength="120" placeholder="Bot run 0412"></label></fieldset>
+<fieldset><h3>Second report</h3><label>Who said it? <input name="source1" maxlength="60" placeholder="Dana"></label><label>What did they see it in? <input name="artifact1" maxlength="120" placeholder="Her screen recording"></label></fieldset>
+</div>
+<label>Private notes, never sent <textarea name="contact" maxlength="500" rows="2" placeholder="Names, emails, order numbers"></textarea></label>
+<details><summary>Versions, or someone disagrees</summary><div class="pair four">
+<label>Version now <input name="version" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric"></label><span></span>
+<label>First report's version <input name="version0" type="number" min="1" max="9999" value="1"></label><label>First report says <select name="says0"><option value="supports">yes, it happens</option><option value="contradicts">no, it doesn't</option></select></label>
+<label>Second report's version <input name="version1" type="number" min="1" max="9999" value="1"></label><label>Second report says <select name="says1"><option value="supports">yes, it happens</option><option value="contradicts">no, it doesn't</option></select></label></div></details>
+<p id="own-error" class="down" role="alert"></p><button type="submit" id="own-save" class="go">Check it</button>
 </form></dialog>
 </body></html>

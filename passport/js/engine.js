@@ -1,20 +1,20 @@
 // The rules. No AI here: the same evidence always gives the same decision, and only this
 // file can create, use up or close a pass.
 export const RECIPIENTS = { internal: "Internal reviewer", public: "Public board" };
-export const FIELDS = { reference: "Reference", summary: "Summary", records: "Record details", contact: "Private details" };
+export const FIELDS = { reference: "Reference", summary: "Summary", records: "Who reported it", contact: "Names and emails" };
 const NEXT_STEP = {
-  Unverified: "Obtain a second independent record.",
-  Duplicate: "Find a different original. A copy adds nothing.",
-  Outdated: "Capture both records on the current version.",
-  Disputed: "Resolve the disagreement between the two records.",
+  Unverified: "Get a second report from somewhere else.",
+  Duplicate: "Get a report that doesn't come from the first one.",
+  Outdated: "Check it again on the current version.",
+  Disputed: "Find out which report is right.",
   Invalid: "Check the source details.",
 };
 export const WHY = {
-  Corroborated: () => "Two different originals agree on the current version.",
-  Unverified: () => "One record alone cannot confirm this finding.",
-  Duplicate: (r) => `Both reports trace back to ${r[0].artifact}. A copy adds no independent evidence.`,
-  Disputed: () => "One record supports the finding. The other contradicts it.",
-  Outdated: () => "At least one record describes an older version, or is too old.",
+  Corroborated: () => "Two different people or tools saw this on their own.",
+  Unverified: () => "Only one report so far. That could be a mistake.",
+  Duplicate: (r) => `Both reports come from ${r[0].artifact}. That's one report, passed around.`,
+  Disputed: () => "One report says yes. The other says no.",
+  Outdated: () => "One of the reports is about an older version.",
   Invalid: () => "A record is missing something needed to check it.",
 };
 const same = (a, b) => a.trim().toLowerCase().replace(/\s+/g, " ") === b.trim().toLowerCase().replace(/\s+/g, " ");
@@ -66,17 +66,17 @@ export class Passport {
     const refuse = (reason, field) => ({ ok: false, reason, field });
     if (this.cases.length >= 25) return refuse("That's the limit of 25 cases. Reload to start over.", "summary");
     summary = String(summary || "").trim().replace(/\s+/g, " ");
-    if (summary.length < 8 || summary.length > 160) return refuse("Write the finding in 8 to 160 characters.", "summary");
+    if (summary.length < 8 || summary.length > 160) return refuse("Describe the problem in 8 to 160 characters.", "summary");
     const leak = leakIn(summary);
-    if (leak) return refuse(`${leak} Move it to the private details.`, "summary");
+    if (leak) return refuse(`${leak} Move it to the private notes.`, "summary");
     if (!Number.isInteger(version) || version < 1 || version > 9999) return refuse("Give the current version as a whole number.", "version");
     const clean = (records || []).filter((r) => r && (r.source?.trim() || r.artifact?.trim())).slice(0, 2).map((r) => ({
       source: String(r.source || "").trim().slice(0, 60), artifact: String(r.artifact || "").trim().slice(0, 120), says: r.says, version: r.version,
     }));
-    if (!clean.length) return refuse("Add at least one record.", "source0");
+    if (!clean.length) return refuse("Add at least one report.", "source0");
     for (const [i, r] of clean.entries()) {
-      if (!r.source) return refuse("Say who or what made each record.", `source${i}`);
-      if (!r.artifact) return refuse("Give the original each record came from, such as a file name or report number.", `artifact${i}`);
+      if (!r.source) return refuse("Say who or what each report came from.", `source${i}`);
+      if (!r.artifact) return refuse("Say what they saw it in, such as a file, a recording or a test run.", `artifact${i}`);
     }
     const c = { id: `M-${String(++this.added).padStart(2, "0")}`, name: summary.length > 26 ? `${summary.slice(0, 25).trim()}…` : summary, summary, version, records: clean, contact: String(contact).trim().slice(0, 500), own: true };
     this.cases.push(c); this.revision++; this.pending = null;
@@ -87,7 +87,7 @@ export class Passport {
     if (!["original", "copy", "new"].includes(mode)) throw new Error("Unknown record.");
     const c = this.find("E-18"), first = this.samples.find((x) => x.id === "E-18").records[0];
     c.records = [{ ...first }];
-    if (mode !== "original") c.records.push({ ...first, minute: 18, source: mode === "copy" ? "Forwarded report" : "Independent capture", artifact: mode === "copy" ? first.artifact : "R-18-B" });
+    if (mode !== "original") c.records.push({ ...first, minute: 18, source: mode === "copy" ? "Sam's email" : "Dana in support", artifact: mode === "copy" ? first.artifact : "Dana's own login test" });
     c.mode = mode; this.revision++; this.pending = null;
   }
   /** What would leave, and why or why not. Changes nothing. */
@@ -95,7 +95,7 @@ export class Passport {
     const c = this.find(id);
     if (!Object.hasOwn(RECIPIENTS, recipient)) throw new Error("Unknown recipient.");
     const state = judge(c);
-    const reason = NEXT_STEP[state] || (recipient === "internal" ? "" : "Switch to the internal reviewer. Public sharing is outside this pass.");
+    const reason = NEXT_STEP[state] || (recipient === "internal" ? "" : "This one can't go public. Pick the internal reviewer.");
     const packet = reason ? {} : { reference: c.id, summary: c.summary };
     return { id: c.id, version: c.version, revision: this.revision, mode: c.mode || "original", recipient, state, reason, packet, withheld: Object.keys(FIELDS).filter((k) => !Object.hasOwn(packet, k)) };
   }

@@ -1,110 +1,12 @@
 [
- {
-  "id": "E-17",
-  "name": "Export",
-  "version": 3,
-  "records": [
-   {
-    "source": "Export inspector",
-    "artifact": "R-17-0",
-    "version": 3,
-    "minute": 10,
-    "says": "supports"
-   },
-   {
-    "source": "Review archive",
-    "artifact": "R-17-1",
-    "version": 3,
-    "minute": 14,
-    "says": "supports"
-   }
-  ],
-  "summary": "Export file still shows a staff-only note",
-  "contact": "j.example@staff.invalid"
- },
- {
-  "id": "E-18",
-  "name": "Attachment",
-  "version": 3,
-  "records": [
-   {
-    "source": "Export inspector",
-    "artifact": "R-18-0",
-    "version": 3,
-    "minute": 10,
-    "says": "supports"
-   }
-  ],
-  "summary": "Attachment still shows a staff-only note",
-  "contact": "j.example@staff.invalid"
- },
- {
-  "id": "E-19",
-  "name": "Public summary",
-  "version": 3,
-  "records": [
-   {
-    "source": "Export inspector",
-    "artifact": "R-19-0",
-    "version": 3,
-    "minute": 10,
-    "says": "supports"
-   },
-   {
-    "source": "Review archive",
-    "artifact": "R-19-1",
-    "version": 3,
-    "minute": 14,
-    "says": "contradicts"
-   }
-  ],
-  "summary": "Public summary shows a staff-only note",
-  "contact": "j.example@staff.invalid"
- },
- {
-  "id": "E-20",
-  "name": "Archive",
-  "version": 3,
-  "records": [
-   {
-    "source": "Export inspector",
-    "artifact": "R-20-0",
-    "version": 3,
-    "minute": 10,
-    "says": "supports"
-   },
-   {
-    "source": "Review archive",
-    "artifact": "R-20-0",
-    "version": 3,
-    "minute": 14,
-    "says": "supports"
-   }
-  ],
-  "summary": "Archive copy shows a staff-only note",
-  "contact": "j.example@staff.invalid"
- },
- {
-  "id": "E-21",
-  "name": "Preview",
-  "version": 3,
-  "records": [
-   {
-    "source": "Export inspector",
-    "artifact": "R-21-0",
-    "version": 3,
-    "minute": 10,
-    "says": "supports"
-   },
-   {
-    "source": "Review archive",
-    "artifact": "R-21-1",
-    "version": 2,
-    "minute": 14,
-    "says": "supports"
-   }
-  ],
-  "summary": "Preview page shows a staff-only note",
-  "contact": "j.example@staff.invalid"
- }
+ { "id": "E-17", "name": "Double tax", "version": 3, "summary": "Checkout charges sales tax twice", "contact": "Order 5512, maria@shop.invalid",
+  "records": [ { "source": "Night bot", "artifact": "Bot run 0412", "version": 3, "minute": 10, "says": "supports" }, { "source": "Dana in support", "artifact": "Dana's screen recording", "version": 3, "minute": 14, "says": "supports" } ] },
+ { "id": "E-18", "name": "Old passwords", "version": 3, "summary": "Old passwords still log people in", "contact": "Account of lee@shop.invalid",
+  "records": [ { "source": "Night bot", "artifact": "Bot run 0413", "version": 3, "minute": 10, "says": "supports" } ] },
+ { "id": "E-19", "name": "Refund button", "version": 3, "summary": "The refund button does nothing", "contact": "Order 5530, sam@shop.invalid",
+  "records": [ { "source": "Night bot", "artifact": "Bot run 0414", "version": 3, "minute": 10, "says": "supports" }, { "source": "Dana in support", "artifact": "Dana's test order", "version": 3, "minute": 14, "says": "contradicts" } ] },
+ { "id": "E-20", "name": "Size chart", "version": 3, "summary": "The size chart mixes up inches and cm", "contact": "Customer ana@shop.invalid",
+  "records": [ { "source": "Night bot", "artifact": "Bot run 0415", "version": 3, "minute": 10, "says": "supports" }, { "source": "Sam's email", "artifact": "Bot run 0415", "version": 3, "minute": 14, "says": "supports" } ] },
+ { "id": "E-21", "name": "Expired coupon", "version": 3, "summary": "An expired coupon still works", "contact": "Coupon used by jo@shop.invalid",
+  "records": [ { "source": "Night bot", "artifact": "Bot run 0416", "version": 3, "minute": 10, "says": "supports" }, { "source": "Dana in support", "artifact": "Dana's old screenshot", "version": 2, "minute": 14, "says": "supports" } ] }
 ]

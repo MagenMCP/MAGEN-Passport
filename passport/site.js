@@ -53,16 +53,18 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
+      document.querySelector("#assistant").toggleAttribute("data-needs-key", needsKey);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        ? "Connect an AI first. The rest of the page works without one."
+        : "Connected.";
+      (await import("./shore/shore.js")).quietSetup(needsKey);
       if (!needsKey) {
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      status.textContent = "The assistant could not load. The rest of the page still works.";
       console.error("Assistant startup failed", error);
       return null;
     }

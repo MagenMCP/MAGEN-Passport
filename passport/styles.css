@@ -1,124 +1,45 @@
-*{box-sizing:border-box}body{margin:0;color:#f0f2f3;background:#101315;font:16px/1.5 'Segoe UI',Arial,sans-serif}button,input,select{font:inherit;color:inherit;min-width:0}button,select,summary{cursor:pointer}button,select,input{background:#202529;border:1px solid #3b4348;border-radius:8px;padding:10px 14px}button:hover,select:hover{border-color:currentColor}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #588ff7;outline-offset:3px}button{font-weight:600;font-size:14px}.wrap{width:min(1250px,94%);margin:auto}.bar,.brand,.tools,.actions,form,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #303638;background:#14181a}header .wrap{min-height:72px}.brand{font-weight:750;letter-spacing:1px}.brand i{font:bold 23px/36px Arial;letter-spacing:-2px;text-align:center;background:#bbf78b;color:#142019;width:34px;height:38px;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)}.brand span{font-weight:400;letter-spacing:0;border-left:1px solid #4c5154;padding-left:12px;color:#c7cbce}#count{background:#323a40;padding:1px 6px;margin-left:6px;border-radius:5px}.intro{margin:34px 0 24px}.kicker,code,small{font:13px/1.5 Consolas,monospace;letter-spacing:.04em}.kicker{font-weight:bold;letter-spacing:.12em}.intro .kicker{color:#bbf78b}h1,h2,p{margin:0}h1{font-size:clamp(30px,3.5vw,46px);line-height:1.18;letter-spacing:-.045em}.tag,footer,aside .kicker,small,code,#answer,#why{color:#aeb9bf}.tag{font-size:14px}.layout{display:grid;grid-template-columns:205px minmax(0,1fr) minmax(325px,32%);gap:20px;align-items:start}aside{padding-top:7px}nav{margin:16px 0;display:grid;gap:6px}nav button{position:relative;text-align:left;border:1px solid transparent;background:none;font-size:16px;padding:11px 14px}nav button code{display:block;font-size:12px;margin-bottom:2px}nav button:after{content:'';position:absolute;right:14px;top:19px;border:1px solid #cdb88e;border-radius:50%;width:7px;height:7px}nav button.ok:after{background:#bbf78b;border-color:#bbf78b}nav button[aria-pressed=true]{background:#253327;border-color:#546e46;color:#ceffaf}#compare{width:100%}article,.assistant,dialog{background:#1a1f22;border:1px solid #343c40;border-radius:15px;padding:24px}h2{font-size:clamp(21px,2vw,27px);line-height:1.24;letter-spacing:-.025em;margin:16px 0 22px}#state{font-size:13px;background:#413427;color:#ffcc8a;padding:4px 10px;border-radius:20px}#state.ok{background:#293c2c;color:#baf394}.rail{margin-left:6px;border-left:1px solid #4b5a59}.source{padding:0 0 23px 22px;position:relative}.source:last-child{padding-bottom:0}.source:before{content:'';position:absolute;left:-6px;top:7px;border:2px solid #acbdb8;background:#1a1f22;width:7px;height:7px;border-radius:50%}.source code{display:block;margin:3px 0}.source span{font-size:14px}#why{margin-top:22px;padding-top:16px;border-top:1px solid #354044;font-size:15px}.assistant{margin-top:16px;padding:18px 22px}summary{font-weight:650}small{float:right}form{margin:16px 0 10px}form input{flex:1;width:100%;background:#101415}#answer{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}#settings,#graph,#help{background:none;border:none}#settings,#graph{padding:8px 0 0;color:#c2eaa9}label{display:block;font-size:14px;font-weight:600;margin-top:18px}select{width:100%;margin-top:6px;font-size:16px}.pass{position:relative;background:#f3f1e6;color:#17231d;border-radius:15px;padding:24px;color-scheme:light;overflow:hidden}.pass code{color:#4d6056}.pattern{height:34px;margin:18px 0;background:repeating-radial-gradient(ellipse at 50% 140%,transparent 0 5px,#356a485e 6px 7px,transparent 8px 10px);background-size:100% 60px}.pass select,.pass button{border-color:#959d90;background:transparent}.field{padding:12px 0;border-bottom:1px solid #d5d7cc;font-size:15px;display:flex;justify-content:space-between;gap:12px}.field span{color:#516056;flex-shrink:0}.field b{text-align:right;font-weight:600}.field:last-child{border:none}.field.muted b{color:#6a6e68;font-weight:400}.tear{border-top:2px dashed #b8bfb3;margin:20px -24px;position:relative}.tear:after,.tear:before{content:'';position:absolute;top:-11px;height:20px;width:20px;background:#101315;border-radius:50%;left:-10px}.tear:after{left:auto;right:-10px}#status{font-size:14px;margin:8px 0 17px;min-height:42px}.actions button{flex:1}#release,#again{background:#164934;color:white;flex:2;border-color:#164934}.check{font-weight:400;color:#49574e;display:flex;gap:6px;align-items:center}input[type=checkbox]{accent-color:#164934}footer{font-size:14px;margin:22px 0;padding:14px 0;border-top:1px solid #323938}dialog{color:inherit;width:min(620px,94%);max-height:86vh}dialog::backdrop{background:#03060ac9}dialog p,dialog details{margin:14px 0;color:#d4dcdf}dialog h2{margin:0}dialog details{padding:12px;border:1px solid #465059;border-radius:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}dialog input{width:100%}dialog button{margin-top:12px}#close{margin:0;font-size:24px;padding:0 10px}
-@media(max-width:1020px){.layout{grid-template-columns:1fr 1fr}aside{grid-column:1/-1;display:flex;gap:8px;align-items:center;overflow:auto}aside .kicker{display:none}nav{display:flex;margin:0}nav button,#compare{white-space:nowrap}nav button{padding-right:32px}#compare{width:auto}}
-@media(max-width:720px){.layout{display:flex;flex-direction:column;gap:14px}.layout>*{width:100%}.work{display:contents}.assistant{order:4;margin:0}article,.pass{padding:19px}.brand{font-size:13px;gap:6px}.brand span{padding-left:6px}#help{display:none}.intro,footer{flex-wrap:wrap}.intro{margin:20px 0 12px}.bar{gap:5px}.tear{margin:20px -19px}.tag{font-size:13px}#log{padding:8px}.source code{font-size:12px}nav button{font-size:14px}.wrap{width:92%}#state{font-size:12px}}
-@media(min-width:1021px) and (max-height:820px){
- body header .wrap{min-height:55px}main .intro{margin:16px 0 18px}main .intro .kicker{display:none}main h1{font-size:34px}
- main .layout{gap:16px;grid-template-columns:190px minmax(0,1fr) minmax(360px,33%)}
- main article,main .pass{padding:18px 22px}main .pattern{height:22px;margin:10px 0}
- main .pass label,main #change label{margin-top:10px}main .pass select,main #mode{padding:7px 12px}
- main .field{padding:8px 0}main .tear{margin:14px -22px}main #status{margin:6px 0 10px}
- main article h2{margin:11px 0 16px;font-size:23px}main .source:first-child{padding-bottom:12px}
- main #why{margin-top:12px;padding-top:10px}main .assistant{padding:12px 20px;margin-top:12px}
- main form{margin:9px 0}main form input{padding:8px 10px}main nav button{padding:8px 14px}
- main footer{margin:14px 0}main #settings{padding-top:4px}
-}
-
-/* Rebuilt page */
-.intro{margin:34px 0 26px;max-width:46rem}.intro h1{text-wrap:balance}.intro p{margin-top:10px;font-size:18px;color:#c3ccd1}
-aside{display:grid;gap:8px;align-content:start}nav{margin:0 0 8px}nav button{padding-right:30px}nav button span{display:block;line-height:1.3}
-#pass-title{font-size:17px}.kicker{letter-spacing:0}
-.assistant{grid-column:1/-1;margin-top:22px;background:#f3f1e6;color:#17231d;border-color:#f3f1e6;padding:26px;color-scheme:light}
-.assistant h2{margin:0 0 6px}.assistant>p{max-width:62rem;margin:4px 0}.assistant-note{color:#4d6056;font-size:14px}
-.assistant button,.assistant input,.assistant select,.assistant textarea{background:#fff;color:#17231d;border-color:#7d8a80}
-footer{display:block}footer p{margin:6px 0}footer a{color:#c2eaa9}
-dialog{max-width:94vw}#own{width:min(760px,94%)}#own form{display:block;margin:0}#own h2{margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
-fieldset{border:1px solid #465059;border-radius:10px;padding:4px 14px 14px;margin:0;min-width:0}legend{font-weight:650;padding:0 6px}label{margin-top:12px}#own input,#own textarea,#own select{width:100%;margin-top:4px;background:#101415;border:1px solid #6b777e;border-radius:8px;padding:10px 12px;color:inherit;font:inherit}
-#own-error{color:#ffb4a4;font-weight:600;min-height:24px;margin:10px 0 0}#own-save{background:#bbf78b;color:#142019;border-color:#bbf78b}
-@media(max-width:1020px){aside{display:grid;overflow:visible}nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}nav button{white-space:normal}#compare,#add{width:100%}}
-@media(max-width:720px){.pair{grid-template-columns:1fr}.intro p{font-size:16px}#help{display:block;padding:8px 4px}nav{grid-template-columns:1fr 1fr}.assistant{order:0;padding:18px;margin-top:14px}}
-/* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
-
-/* The runtime reads these variables for its chat, settings and agent panels.
-   The chat background below also uses --ns-bg. White text sits on --ns-primary (the
-   visitor's messages, Send, and the chat form and settings buttons) and on --ns-accent
-   (Send while a turn is steered), so give both at least 4.5:1 contrast with white.
-   --ns-accent also underlines the chat header. */
-#agent-app {
-  --ns-font: "Segoe UI", Arial, sans-serif;
-  --ns-bg: #ffffff;
-  --ns-fg: #17231d;
-  --ns-primary: #164934;
-  --ns-accent: #164934;
-  --ns-border: #bfc6b9;
-  --ns-panelbg: #ffffff;
-  --ns-msgbg: #eceee4;
-  --ns-muted: #4d6056;
-}
-
-.assistant-panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
-  gap: 16px;
-  margin-top: 16px;
-}
-
-/* Set the height once the runtime has mounted the chat, so a failed load leaves no
-   empty box. */
-#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
-/* The runtime gives the chat no background of its own. Keep --ns-msgbg different from
-   --ns-bg, or bot replies lose their bubble. */
-#agent-app .ns-chat { background: var(--ns-bg); }
-
-/* Site-wide form rules often stretch the runtime's own controls. Undo them here. */
-#agent-app input[type="checkbox"],
-#agent-app input[type="radio"] { width: auto; }
-#agent-app .ns-header { flex-wrap: wrap; }
-/* Site label rules add margins and bold text, and the inputs inside the labels inherit
-   the weight. */
-#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
-/* Chat forms label radio groups with a legend, so site legend fonts would reach them. */
-#agent-app .ns-w-label { font-family: inherit; }
-/* Site label rules add margins to chat form fields and make their options bold. */
-#agent-app .ns-widget label { margin: 0; }
-#agent-app .ns-w-radio label,
-#agent-app .ns-w-multi label,
-#agent-app .ns-w-toggle { font-weight: 400; }
-/* The runtime sizes radio and multi-choice options but not the checkbox label. */
-#agent-app .ns-w-toggle { font-size: 13px; }
-/* The runtime spaces its buttons with gap. A site's button margin pushes Send below the input. */
-#agent-app button { margin: 0; }
-/* Chat choices are buttons with a light background. A site's button color can hide their
-   titles. */
-#agent-app .ns-w-choice { color: var(--ns-fg); }
-/* A site's button:hover background also reaches the runtime's plain buttons, behind
-   their dark text. Keep the runtime's own backgrounds. */
-#agent-app .ns-devtoggle:not(.on):hover,
-#agent-app .ns-modal-close:hover { background: transparent; }
-#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
-/* The runtime's message rule hides the partner consent card's own background, and its
-   Decline label then has too little contrast. */
-#agent-app .ns-consent { background: #fffbeb; }
-/* While a consent card waits, the status line above it already says "Contacting", though
-   nothing has been sent. Hide it until the visitor answers. */
-#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
-/* Long links in a reply would run out of the bubble on a phone. "anywhere" would also
-   let the consent card's buttons shrink and split their labels. */
-#agent-app .ns-msg { overflow-wrap: break-word; }
-/* On a phone the consent card is too narrow for its three buttons in one row, and
-   "Always allow" breaks onto two lines. Keep each label whole and wrap the row. */
-#agent-app .ns-consent-actions { flex-wrap: wrap; }
-#agent-app .ns-consent-actions button { white-space: nowrap; }
-
-/* site.js and the runtime add their confirmation dialogs to <body>, outside #agent-app.
-   Site h2 rules reach the heading, and the two buttons touch. A right margin keeps
-   wrapped buttons lined up on the left. */
-body > dialog.assistant-review h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
-body > dialog.assistant-review button { margin-right: 8px; }
-/* site.js's dialog: the details in two columns, and a plain decline button, so the two
-   choices do not look the same. */
-.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
-.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
-.assistant-review dt { font-weight: 600; }
-.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
-.assistant-review details { margin: 12px 0; }
-.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
-
-@media (max-width: 760px) {
-  .assistant-panels { grid-template-columns: 1fr; }
-  /* On a phone, each detail goes under its label, so an email is not split. */
-  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
-  .assistant-review dd { margin-bottom: 8px; }
-}
-
-.assistant-review{background:#f3f1e6;color:#17231d;color-scheme:light}.assistant-review button{background:#164934;color:#fff}.assistant-review .assistant-decline{background:transparent;color:#17231d}.assistant-review pre{font-size:13px}
+/* Passport's own pieces. The shared look is in shore/shore.css. */
+#check{display:grid}.split{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:16px 40px;align-items:start}
+.list h1{font-size:36px}.list .lead{font-size:15px;margin-top:8px}
+#cases{margin:16px 0 12px;display:grid;gap:4px}
+#cases button{display:flex;align-items:center;gap:13px;min-height:54px;padding:8px 14px;border-radius:14px;line-height:1.35}
+#cases button:hover{background:var(--tile2)}#cases button[aria-pressed=true]{background:var(--tile2);box-shadow:inset 0 0 0 1px var(--edge)}
+#cases small{display:block;font-size:13px;color:var(--soft)}
+#case{background:var(--tile);border:1px solid var(--edge);border-radius:22px;padding:22px 26px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#back{display:none}#claim{font-size:16px;color:var(--soft)}
+#state{font-size:clamp(38px,4.4vw,58px);margin-top:-8px}
+/* The picture: two slips, and lines down to where each one came from. */
+#records{width:100%;max-width:560px}
+.slips,.origins{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.slip{border-radius:14px;padding:12px 15px;background:var(--ink);color:var(--foam);text-align:center;line-height:1.35;font-weight:500}
+.slip small,.origin small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.slip.none{background:none;color:var(--soft);border:2px dashed var(--line);font-weight:400}
+.origins.one{grid-template-columns:minmax(0,1fr);justify-items:center}.origins.one .origin{width:56%}
+.origin{border-radius:14px;padding:11px 14px;text-align:center;border:2px solid var(--up);color:var(--ink);line-height:1.35}
+.origin.bad{border-color:var(--down)}.origin.none{border:0}
+#records svg{display:block;width:100%;height:52px;overflow:visible}#records svg path{fill:none;stroke:var(--up);stroke-width:2.5;vector-effect:non-scaling-stroke}#records svg.bad path{stroke:var(--down)}
+#why{font-size:16px}
+#change{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:var(--soft)}
+/* Send */
+#send{display:flex;flex-direction:column;gap:18px;align-items:flex-start}#send .bar{width:100%}#timer{font-size:15px}
+.gate{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;width:100%}
+.gate>div{border-radius:20px;padding:18px 22px;border:1px solid var(--edge);background:var(--tile);min-height:180px}.gate .goes{border:2px solid var(--up)}.gate .goes[data-held]{border-color:var(--down)}
+.gate h3{color:var(--soft);font-size:19px;margin-bottom:12px}
+#goes b{display:block;font:300 30px/1.15 var(--serif);letter-spacing:-.01em;margin-top:4px}#goes span{color:var(--soft)}
+#stays p{display:flex;align-items:center;gap:12px;min-height:38px}
+#verdict{font:400 25px/1.2 var(--serif)}#status{color:var(--soft);max-width:64ch;margin-top:4px;min-height:23px}
+.test{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:13px}.test input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--up)}
+/* Receipts */
+#receipts .bar{margin-bottom:12px}
+.receipt{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:2px 20px;align-items:center;border-top:1px solid var(--line);padding:14px 4px}
+.receipt>b{font:400 26px/1.1 var(--serif)}.receipt small{display:block;font-size:13px;color:var(--soft)}.receipt>span:last-child{font:400 21px/1.2 var(--serif);text-align:right}
+#count{font:500 13px/20px var(--mono);min-width:20px;padding:0 6px;border-radius:20px;background:#7be6b6;color:#0a2a1c;text-align:center}
+/* Dialogs */
+.steps{list-style:none;padding:0;margin:18px 0;display:grid;gap:14px;font-size:16px}.steps b{font:400 23px/1.2 var(--serif);display:block}
+dialog .note{margin-top:8px}
+#own{width:min(760px,94vw)}#own-form{display:grid;gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.pair h3{margin-bottom:6px}.pair fieldset label{margin-bottom:8px}.four{align-items:end}#own .go{justify-self:start}#own-error:empty{display:none}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}
+ #case{display:none;padding:16px 16px 20px}.split[data-one] .list{display:none}.split[data-one] #case{display:flex}#back{display:inline-flex}
+ .gate{grid-template-columns:minmax(0,1fr)}.gate>div{min-height:0;padding:15px 18px}.slips,.origins{gap:12px}.slip,.origin{padding:10px 8px;font-size:14px}.origins.one .origin{width:72%}
+ .receipt{grid-template-columns:62px minmax(0,1fr)}.receipt>span:last-child{grid-column:2;text-align:left}#change .seg{width:100%}#change .seg button{flex:1;padding:0 10px;justify-content:center}#to-send{align-self:stretch}#send .row{width:100%}#release{flex:1}}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.four>span{display:none}}

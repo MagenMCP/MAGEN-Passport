@@ -2,6 +2,7 @@
 // covers both.
 import { Passport, FIELDS, RECIPIENTS, WHY } from "./engine.js";
 import { PARTNER } from "./partner.js";
+import { openTab } from "../shore/shore.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, text, parent, style) => { const e = document.createElement(tag); e.textContent = text; if (style) e.className = style; parent?.append(e); return e; };
@@ -10,6 +11,13 @@ export class App {
   static page = null;
 }
 
+// What the page calls each result. The rules and the agents keep their own short names.
+const PLAIN = {
+  Corroborated: ["Yes, two reports", "Ready to send"], Unverified: ["Only one report", "One report"], Duplicate: ["Same report, twice", "One report, forwarded"],
+  Disputed: ["They disagree", "Reports disagree"], Outdated: ["One is out of date", "Out of date"], Invalid: ["Something's missing", "Details missing"],
+};
+const OUTCOME = { Acknowledged: "Sent", Unknown: "No answer", Denied: "Not sent" };
+
 // Saving an AI key reloads the page, so findings and receipts are kept in this tab.
 const KEEP = "magen-passport";
 class Page {
@@ -17,7 +25,7 @@ class Page {
     this.api = new Passport(samples);
     try { const kept = JSON.parse(sessionStorage.getItem(KEEP)); this.api.restore(kept); this.selected = kept?.selected; } catch { /* Start fresh. */ }
     if (!this.caseIds().includes(this.selected)) this.selected = this.api.cases[0].id; this.busy = false; this.current = null; this.tabs = new Map();
-    this.wire(); this.show();
+    this.recipient = "internal"; this.wire(); this.show();
     setInterval(() => this.tick(), 500);
   }
   keep() { try { sessionStorage.setItem(KEEP, JSON.stringify({ ...this.api.save(), selected: this.selected })); } catch { /* Works without it. */ } }
@@ -45,7 +53,7 @@ class Page {
     const check = this.checkDisclosure(id, recipient);
     if (!check.ok || !check.allowed) return { ok: false, reason: check.reason };
     if (this.busy) return { ok: false, reason: "Another release is still running." };
-    this.selected = id; $("peer").value = recipient; this.show();
+    this.selected = id; this.recipient = recipient; this.show();
     const row = await this.act("release");
     return row ? { ok: true, sent: check.wouldSend, handoffText: Passport.handoffText(check.wouldSend), receipt: row } : { ok: false, reason: $("status").textContent };
   }
@@ -62,104 +70,113 @@ class Page {
   async act(action) {
     if (this.busy || !this.current) return null;
     this.busy = true;
-    const controls = [...this.tabs.values(), $("peer"), $("mode"), $("timeout"), $("deny"), $("release"), $("log"), $("add")];
+    const controls = [...this.tabs.values(), ...document.querySelectorAll("[data-peer], [data-mode]"), $("timeout"), $("deny"), $("release"), $("add")];
     controls.forEach((x) => { x.disabled = true; });
     $("timer").textContent = ""; $("status").textContent = "Waiting for the reviewer…";
     let row = null;
     try {
       row = await this.api.finish(this.current.number, action, this.send.bind(this), 2000);
-      $("verdict").textContent = row.outcome;
-      $("status").textContent = { Acknowledged: "The reviewer has the reference and the summary. This pass is used up.", Unknown: "No answer came back. It may have arrived, so check before you send again.", Denied: "Nothing was sent. This pass is closed." }[row.outcome];
+      $("verdict").textContent = OUTCOME[row.outcome];
+      $("status").textContent = { Acknowledged: "The reviewer got it. To send again you need a new pass.", Unknown: "It may have arrived, so ask before you send it again.", Denied: "Nothing left this page." }[row.outcome];
     } catch (e) { $("verdict").textContent = "Held"; $("status").textContent = e.message; }
     this.current = null; this.busy = false; controls.forEach((x) => { x.disabled = false; });
     $("release").hidden = $("deny").hidden = true; $("again").hidden = false;
-    $("count").textContent = this.api.receipts.length;
+    this.drawReceipts();
     this.keep();
     return row;
   }
   tick() {
     if (!this.current || this.busy) return;
     const left = Math.max(0, Math.ceil((this.current.expires - Date.now()) / 1000)), held = Boolean(this.current.decision.reason);
-    $("timer").textContent = held ? "" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
-    if (!left && !held) { $("verdict").textContent = "Expired"; $("status").textContent = "Passes last two minutes. Start a new one."; $("release").hidden = true; $("again").hidden = false; }
+    $("timer").textContent = held ? "" : `Good for ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if (!left && !held) { $("verdict").textContent = "Expired"; $("status").textContent = "A pass lasts two minutes. Start over for a new one."; $("release").hidden = true; $("again").hidden = false; }
   }
-  drawTabs() {
-    const nav = document.querySelector("nav");
+  drawCases() {
     for (const c of this.api.cases) {
       let b = this.tabs.get(c.id);
-      if (!b) { b = el("button", "", nav); el("code", c.id, b); el("span", c.own ? c.name : c.name, b); b.onclick = () => { this.selected = c.id; this.show(); }; this.tabs.set(c.id, b); }
+      if (!b) { b = el("button", "", $("cases")); el("i", "", b, "dot"); const words = el("span", c.name, b); el("small", "", words); b.onclick = () => { this.selected = c.id; this.show(); document.querySelector(".split").toggleAttribute("data-one", true); document.querySelector("main").scrollTop = 0; }; this.tabs.set(c.id, b); }
+      const d = this.api.evaluate(c.id, "internal");
       b.setAttribute("aria-pressed", String(c.id === this.selected));
-      b.className = this.api.evaluate(c.id, "internal").reason ? "" : "ok";
+      b.querySelector("i").className = d.reason ? "dot" : "dot up";
+      b.querySelector("small").textContent = PLAIN[d.state][1];
+    }
+  }
+  /** Two reports on top, where each came from below. Same place, one box. */
+  drawRecords(c, state) {
+    const root = $("records"), [a, b] = c.records, one = state === "Duplicate" || !b, good = state === "Corroborated";
+    root.replaceChildren();
+    const slips = el("div", "", root, "slips");
+    for (const r of [a, b]) {
+      if (!r) { const n = el("div", "No second report", slips, "slip none"); el("small", "yet", n); continue; }
+      const n = el("div", r.source, slips, "slip");
+      el("small", r.version !== c.version ? `about version ${r.version}, now ${c.version}` : r.says === "contradicts" ? "says no" : "says yes", n);
+    }
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+    svg.setAttribute("viewBox", "0 0 100 52"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true"); if (!good) svg.setAttribute("class", "bad");
+    path.setAttribute("d", !b ? "M24 0V52" : one ? "M24 0C24 34 46 20 46 52M76 0C76 34 54 20 54 52" : "M24 0V52M76 0V52");
+    svg.append(path); root.append(svg);
+    const origins = el("div", "", root, one && b ? "origins one" : "origins");
+    const from = (r, bad) => { const n = el("div", "", origins, bad ? "origin bad" : "origin"); el("small", "came from", n); n.append(r.artifact); };
+    if (!b) { from(a, true); el("div", "", origins, "origin none"); } else if (one) from(a, true); else for (const r of [a, b]) from(r, state === "Outdated" ? r.version !== c.version : !good);
+  }
+  drawReceipts() {
+    const root = $("rows"), rows = this.api.receipts;
+    $("count").textContent = rows.length; $("count").hidden = !rows.length; $("save").hidden = !rows.length;
+    root.replaceChildren();
+    if (!rows.length) { el("p", "Nothing sent yet. Every time you send, or choose not to, it's written down here.", root, "lead"); return; }
+    for (const r of rows) {
+      const box = el("div", "", root, "receipt"), mid = document.createElement("div");
+      el("b", r.case, box); box.append(mid);
+      mid.append(`To the ${RECIPIENTS[r.recipient].toLowerCase()}, ${new Date(r.time).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`);
+      el("small", r.attempted ? "The number and one line went out. Who reported it, names and emails stayed." : "Nothing went out.", mid);
+      el("span", OUTCOME[r.outcome], box, r.outcome === "Acknowledged" ? "up" : r.outcome === "Unknown" ? "down" : "");
     }
   }
   show() {
     const c = this.api.find(this.selected);
-    this.current = this.api.prepare(c.id, $("peer").value);
-    const d = this.current.decision;
-    this.drawTabs();
-    $("version").textContent = `${c.id}, version ${c.version}`;
-    $("state").textContent = d.state; $("state").className = d.state === "Corroborated" ? "ok" : "";
+    this.current = this.api.prepare(c.id, this.recipient);
+    const d = this.current.decision, ok = d.state === "Corroborated";
+    this.drawCases();
     $("claim").textContent = c.summary;
-    $("records").replaceChildren();
-    for (const r of c.records) {
-      const box = el("div", "", $("records"), "source");
-      el("b", r.source, box); el("code", `${r.artifact}, version ${r.version}${r.minute === undefined ? "" : `, 09:${r.minute}`}`, box);
-      el("span", r.says === "supports" ? "Supports the finding" : r.says === "contradicts" ? "Contradicts the finding" : "Doesn't say", box);
-    }
-    if (c.records.length < 2) el("div", "Waiting for a second record", $("records"), "source");
-    $("change").hidden = c.id !== "E-18";
+    $("state").textContent = PLAIN[d.state][0]; $("state").className = ok ? "up" : "down";
+    this.drawRecords(c, d.state);
     $("why").textContent = WHY[d.state](c.records);
-    $("serial").textContent = `No. ${String(this.current.number).padStart(3, "0")}`;
-    $("scope").replaceChildren();
-    for (const [k, label] of Object.entries(FIELDS)) {
-      const line = el("div", "", $("scope"), d.packet[k] ? "field" : "field muted");
-      el("span", label, line); el("b", d.packet[k] || "Withheld", line);
-    }
-    $("verdict").textContent = d.reason ? "Held" : "Ready for you to approve";
-    $("status").textContent = d.reason || "Only the reference and the summary will leave.";
-    $("release").disabled = Boolean(d.reason); $("again").hidden = true; $("release").hidden = $("deny").hidden = false;
-    $("count").textContent = this.api.receipts.length; $("mode").value = this.api.find("E-18").mode || "original";
-    this.keep(); this.tick();
+    $("change").hidden = c.id !== "E-18"; $("to-send").hidden = !ok;
+    const mode = this.api.find("E-18").mode || "original";
+    for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    for (const b of document.querySelectorAll("[data-peer]")) b.setAttribute("aria-pressed", String(b.dataset.peer === this.recipient));
+    $("goes").replaceChildren(); $("stays").replaceChildren();
+    document.querySelector(".goes").toggleAttribute("data-held", Boolean(d.reason));
+    $("goes-title").textContent = d.reason ? "Nothing goes out" : "Goes out";
+    if (d.reason) el("b", c.summary, $("goes")); else { el("span", d.packet.reference, $("goes")); el("b", d.packet.summary, $("goes")); }
+    for (const [k, words] of [["records", "Who reported it"], ["contact", "Names and emails"]]) if (d.withheld.includes(k)) { const line = el("p", "", $("stays")); line.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>'; line.append(words); }
+    $("verdict").textContent = d.reason ? "Held" : "Ready when you are";
+    $("status").textContent = d.reason || "It can be sent one time.";
+    $("release").disabled = Boolean(d.reason); $("again").hidden = true; $("release").hidden = $("deny").hidden = false; $("deny").hidden = Boolean(d.reason);
+    const held = this.api.cases.filter((x) => this.api.evaluate(x.id, "internal").reason).length;
+    $("compare").textContent = `A rule that only looks at who it's going to would send all ${this.api.cases.length} of these. Passport holds ${held}.`;
+    this.drawReceipts(); this.keep(); this.tick();
   }
-  modal(title) { $("heading").textContent = title; $("body").replaceChildren(); $("modal").showModal(); return $("body"); }
   wire() {
-    $("mode").onchange = () => { this.api.swapSecond($("mode").value); this.show(); };
-    $("peer").onchange = $("again").onclick = () => this.show();
+    for (const b of document.querySelectorAll("[data-mode]")) b.onclick = () => { this.api.swapSecond(b.dataset.mode); this.show(); };
+    for (const b of document.querySelectorAll("[data-peer]")) b.onclick = () => { this.recipient = b.dataset.peer; this.show(); };
+    $("again").onclick = () => this.show();
+    // A pass lasts two minutes, so opening Send draws up a new one.
+    addEventListener("tab", (e) => { if (e.detail === "send" && !this.busy) this.show(); });
+    $("back").onclick = () => document.querySelector(".split").toggleAttribute("data-one", false);
     $("release").onclick = () => this.act("release"); $("deny").onclick = () => this.act("deny");
-    $("close").onclick = () => $("modal").close();
+    for (const b of document.querySelectorAll("[data-close]")) b.onclick = () => b.closest("dialog").close();
     $("partner").href = `${PARTNER}/`;
+    $("help").onclick = () => $("how").showModal();
     $("add").onclick = () => { $("own-error").textContent = ""; $("own").showModal(); };
-    $("own-close").onclick = () => $("own").close();
     $("own-form").onsubmit = (e) => {
       e.preventDefault();
       const f = $("own-form").elements, num = (n) => Number(f[n].value);
       const r = this.api.add({ summary: f.summary.value, version: num("version"), contact: f.contact.value, records: [0, 1].map((i) => ({ source: f[`source${i}`].value, artifact: f[`artifact${i}`].value, version: num(`version${i}`), says: f[`says${i}`].value })) });
-      if (!r.ok) { $("own-error").textContent = r.reason; f[r.field]?.focus(); return; }
-      this.selected = r.id; $("own").close(); $("own-form").reset(); this.show();
+      if (!r.ok) { $("own-error").textContent = r.reason; if (/^version/.test(r.field)) f[r.field].closest("details").open = true; f[r.field]?.focus(); return; }
+      this.selected = r.id; $("own").close(); $("own-form").reset(); this.show(); openTab("check"); document.querySelector(".split").toggleAttribute("data-one", true);
     };
-    $("log").onclick = () => {
-      const root = this.modal("Receipts"), rows = this.api.receipts;
-      if (!rows.length) el("p", "Nothing yet. Release or deny a pass and it shows up here.", root);
-      for (const r of rows) {
-        const box = el("details", "", root); box.open = r === rows[0];
-        el("summary", `${r.case} to ${RECIPIENTS[r.recipient].toLowerCase()}: ${r.outcome}`, box);
-        el("p", `Pass ${r.number} at ${new Date(r.time).toLocaleTimeString()}. Evidence was ${r.state.toLowerCase()}.`, box);
-        el("p", `Sent: ${r.attempted ? r.authorized.map((k) => FIELDS[k]).join(", ") : "nothing"}. Withheld: ${r.withheld.map((k) => FIELDS[k]).join(", ")}.`, box);
-        el("p", `If you had picked the ${RECIPIENTS[r.recipient === "public" ? "internal" : "public"].toLowerCase()}: ${r.ifOtherRecipient}`, box);
-      }
-      if (rows.length) el("button", "Save receipts as a file", root).onclick = () => {
-        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], { type: "application/json" })); a.download = "passport-receipts.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      };
-    };
-    $("compare").onclick = () => {
-      const root = this.modal("Compare policies"), all = this.api.cases, held = all.filter((c) => this.api.evaluate(c.id, "internal").reason);
-      el("p", `A rule that only checks the recipient would send all ${all.length} findings to the internal reviewer. Passport holds ${held.length} of them because of the evidence.`, root);
-      for (const c of all) { const d = this.api.evaluate(c.id, "internal"); el("p", `${c.id}: ${d.state}. ${d.reason || "You could approve it."}`, root); }
-    };
-    $("help").onclick = () => {
-      const root = this.modal("How it works");
-      for (const s of ["Open E-18. It has one report, so it's held. Set the second record to a copy, and it's still held, because both trace back to the same original.", "Now choose the independent capture. The finding is confirmed, and the pass opens.", "Switch the recipient to the public board. The evidence hasn't changed, but nothing may leave.", "Switch back and release it once. The receipt shows what was sent and what was withheld.", "Try it on your own finding. A record counts as independent only if both who made it and the original it came from are different."]) el("p", s, root);
-    };
+    $("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(this.api.receipts, null, 2)], { type: "application/json" })); a.download = "passport-receipts.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   }
 }
 
